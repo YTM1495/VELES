@@ -28,9 +28,9 @@ const SinglePostPage = () => {
   return (
     <div className="flex flex-col gap-8 my-4">
       {/* detail */}
-      <div className="flex flex-col lg:flex-row gap-8">
-        <div className="lg:w-3/5 flex flex-col gap-6">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl xl:text-5xl font-bold text-gray-900 dark:text-[#E5E9E4] tracking-tight">
+      <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
+        <div className="lg:w-3/5 flex flex-col gap-4 sm:gap-6 min-w-0">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl xl:text-5xl font-bold text-gray-900 dark:text-[#E5E9E4] tracking-tight break-words">
             {data.title}
           </h1>
           <div className="flex items-center gap-2 text-gray-500 dark:text-[#A5B0A7] text-xs sm:text-sm flex-wrap">
@@ -51,11 +51,11 @@ const SinglePostPage = () => {
             <span>•</span>
             <span>{format(data.createdAt)}</span>
           </div>
-          <p className="text-gray-600 dark:text-[#A5B0A7] text-base leading-relaxed font-medium">{data.desc}</p>
+          <p className="text-gray-600 dark:text-[#A5B0A7] text-sm sm:text-base leading-relaxed font-medium">{data.desc}</p>
         </div>
         {data.img && (
-          <div className="hidden lg:block w-2/5">
-            <Image src={data.img} w="600" className="rounded-2xl object-cover w-full max-h-96 shadow-md" />
+          <div className="w-full lg:w-2/5 shrink-0">
+            <Image src={data.img} w="600" className="rounded-2xl object-cover w-full max-h-72 lg:max-h-96 shadow-md" />
           </div>
         )}
       </div>
@@ -63,7 +63,7 @@ const SinglePostPage = () => {
       {/* content */}
       <div className="flex flex-col md:flex-row gap-8 lg:gap-12 justify-between">
         {/* text */}
-        <div className="w-full md:w-[75%] lg:text-lg">
+        <div className="w-full md:w-[75%] min-w-0 lg:text-lg">
           {data.content ? (
             <div
               className="post-content"
@@ -75,7 +75,7 @@ const SinglePostPage = () => {
         </div>
 
         {/* menu */}
-        <div className="w-full md:w-[22%] px-2 md:px-0 h-max sticky top-8 flex flex-col gap-6">
+        <div className="w-full md:w-[22%] min-w-0 px-0 h-max md:sticky md:top-8 flex flex-col gap-6">
           <div>
             <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-[#A5B0A7]">Author</h2>
             <div className="flex flex-col gap-3 p-4 rounded-2xl bg-white/60 dark:bg-[#1B241E] border border-gray-100 dark:border-[#35443A] shadow-sm">

@@ -154,7 +154,7 @@ const ReportMessageModal = ({ isOpen, message, channelId, onClose }) => {
       aria-modal="true"
       aria-labelledby="report-modal-title"
     >
-      <div className="bg-white dark:bg-[#1B241E] rounded-2xl max-w-md w-full p-6 shadow-xl border border-gray-100 dark:border-[#35443A] flex flex-col gap-4 text-gray-800 dark:text-[#E5E9E4]">
+      <div className="bg-white dark:bg-[#1B241E] rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-xl border border-gray-100 dark:border-[#35443A] flex flex-col gap-4 text-gray-800 dark:text-[#E5E9E4]">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-[#35443A]">
           <div>

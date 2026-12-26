@@ -4,19 +4,19 @@ import { format } from "timeago.js";
 
 const PostListItem = ({ post }) => {
   return (
-    <div className="flex flex-col xl:flex-row gap-8 mb-12 border border-[#176B3A]/60 dark:border-[#35443A] bg-white/40 dark:bg-[#1B241E] rounded-2xl p-5 md:p-6 overflow-hidden transition-all duration-300 ease-in-out hover:border-[#0f4424] dark:hover:border-[#7BC98C] hover:shadow-md">
+    <div className="flex flex-col xl:flex-row gap-5 xl:gap-8 mb-8 md:mb-12 border border-[#176B3A]/60 dark:border-[#35443A] bg-white/40 dark:bg-[#1B241E] rounded-2xl p-4 md:p-6 overflow-hidden transition-all duration-300 ease-in-out hover:border-[#0f4424] dark:hover:border-[#7BC98C] hover:shadow-md">
       {/* image */}
       {post.img && (
-        <div className="md:hidden xl:block xl:w-1/3 shrink-0">
+        <div className="md:hidden xl:block xl:w-1/3 shrink-0 aspect-video xl:aspect-auto">
           <Image src={post.img} className="rounded-2xl object-cover w-full h-full max-h-64" w="735" />
         </div>
       )}
       {/* details */}
-      <div className="flex flex-col gap-4 xl:w-2/3 justify-between">
-        <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-4 xl:w-2/3 min-w-0 justify-between">
+        <div className="flex flex-col gap-3 min-w-0">
           <Link
             to={`/${post.slug}`}
-            className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-gray-900 dark:text-[#E5E9E4] hover:text-green-800 dark:hover:text-[#7BC98C] transition-colors"
+            className="text-xl sm:text-2xl lg:text-4xl font-semibold leading-snug break-words text-gray-900 dark:text-[#E5E9E4] hover:text-green-800 dark:hover:text-[#7BC98C] transition-colors"
           >
             {post.title}
           </Link>

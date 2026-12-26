@@ -25,26 +25,26 @@ const Homepage = () => {
           className="absolute inset-0 h-full w-full object-cover hidden dark:block"
         />
 
-        <div className="relative flex min-h-[360px] flex-col px-4 py-7 md:px-8 md:py-9 lg:px-16 2xl:px-64">
+        <div className="relative flex min-h-[320px] sm:min-h-[360px] flex-col px-4 pt-6 pb-14 md:px-8 md:pt-9 md:pb-14 lg:px-16 xl:px-32 2xl:px-64">
           {/* BREADCRUMB */}
-          <div className="flex gap-4 text-[#2f4b3a] dark:text-[#A5B0A7]">
+          <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm sm:text-base text-[#2f4b3a] dark:text-[#A5B0A7]">
             <Link to="/" className="hover:underline">Home</Link>
             <span>•</span>
             <span className="text-green-800 dark:text-[#7BC98C] font-semibold">Blogs and Articles</span>
           </div>
 
           {/* INTRODUCTION */}
-          <div className="flex flex-1 flex-col justify-center gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-1 flex-col justify-center gap-6 md:gap-8 mt-4 lg:mt-0 lg:flex-row lg:items-center lg:justify-between">
             {/* titles */}
-            <div className="max-w-4xl">
-              <h1 className="text-gray-800 dark:text-[#E5E9E4] text-2xl md:text-5xl lg:text-6xl font-bold font-[Philosopher]">
+            <div className="max-w-4xl min-w-0">
+              <h1 className="text-gray-800 dark:text-[#E5E9E4] text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-[Philosopher] leading-tight">
                 Where knowledge takes root and Ideas flourish.
               </h1>
-              <p className="mt-8 text-md md:text-xl font-['Della_Respira'] text-gray-800 dark:text-[#D1D5DB] leading-relaxed">
+              <p className="mt-4 sm:mt-6 md:mt-8 text-sm sm:text-base md:text-xl font-['Della_Respira'] text-gray-800 dark:text-[#D1D5DB] leading-relaxed">
                 Discover insights, explore technologies, and grow with a community of curious minds.
                 Dive into our collection of articles and blogs, where every post is a step towards knowledge and innovation.
               </p>
-              <div className="md:hidden mt-6">
+              <div className="md:hidden mt-5">
                 <Link
                   to="/write"
                   className="inline-flex items-center gap-2 bg-[#2f4b3a] dark:bg-[#25382B] dark:border dark:border-[#35443A] text-white px-5 py-2.5 rounded-full font-medium text-sm shadow-md"
@@ -174,7 +174,7 @@ const Homepage = () => {
 
       {/* POST LIST */}
       <div className="">
-        <h1 className="my-8 text-2xl font-bold text-gray-800 dark:text-[#E5E9E4]">Recent Posts</h1>
+        <h1 className="my-6 md:my-8 text-xl sm:text-2xl font-bold text-gray-800 dark:text-[#E5E9E4]">Recent Posts</h1>
         <PostList />
       </div>
     </div>

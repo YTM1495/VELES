@@ -654,23 +654,23 @@ const ChannelsPage = () => {
   return (
     <div className="flex flex-col gap-4 max-w-7xl mx-auto w-full pb-8 text-gray-800 dark:text-[#E5E9E4]">
       {/* HEADER / BREADCRUMB */}
-      <div className="flex items-center justify-between pb-3 border-b border-gray-200/80 dark:border-[#35443A]">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-200/80 dark:border-[#35443A]">
+        <div className="flex items-center gap-2 min-w-0">
           <Link
             to="/channels"
-            className="text-xl md:text-2xl font-bold text-gray-800 dark:text-[#E5E9E4] hover:text-green-800 dark:hover:text-[#7BC98C] transition-colors flex items-center gap-2"
+            className="text-lg sm:text-xl md:text-2xl font-bold text-gray-800 dark:text-[#E5E9E4] hover:text-green-800 dark:hover:text-[#7BC98C] transition-colors flex items-center gap-2 truncate"
           >
             <span className="p-1.5 rounded-lg bg-green-50 dark:bg-[#222D25] text-green-800 dark:text-[#7BC98C] border border-green-200/60 dark:border-[#35443A] text-lg">
               
             </span>
-            <span>Veles Channels</span>
+            <span className="truncate">Veles Channels</span>
           </Link>
           <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-[#222D25] text-emerald-800 dark:text-[#7BC98C] font-semibold border border-emerald-200/60 dark:border-[#35443A] hidden sm:inline-block">
             Communities
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {/* Mobile Sidebar Toggle */}
           <button
             onClick={() => setSidebarOpen((prev) => !prev)}
@@ -683,7 +683,7 @@ const ChannelsPage = () => {
           {isSignedIn ? (
             <button
               onClick={() => setIsCreateOpen(true)}
-              className="px-4 py-2 rounded-xl bg-green-800 hover:bg-green-900 dark:bg-[#25382B] dark:hover:bg-[#2e4535] text-white dark:text-[#E5E9E4] text-xs md:text-sm font-semibold transition-colors flex items-center gap-1.5 shadow-sm"
+              className="px-3 sm:px-4 py-2 rounded-xl bg-green-800 hover:bg-green-900 dark:bg-[#25382B] dark:hover:bg-[#2e4535] text-white dark:text-[#E5E9E4] text-xs md:text-sm font-semibold transition-colors flex items-center gap-1.5 shadow-sm whitespace-nowrap"
             >
               <span>+</span>
               <span>New Channel</span>
@@ -691,7 +691,7 @@ const ChannelsPage = () => {
           ) : (
             <Link
               to="/login"
-              className="px-4 py-2 rounded-xl bg-green-800 hover:bg-green-900 dark:bg-[#25382B] dark:hover:bg-[#2e4535] text-white dark:text-[#E5E9E4] text-xs md:text-sm font-semibold transition-colors"
+              className="px-3 sm:px-4 py-2 rounded-xl bg-green-800 hover:bg-green-900 dark:bg-[#25382B] dark:hover:bg-[#2e4535] text-white dark:text-[#E5E9E4] text-xs md:text-sm font-semibold transition-colors whitespace-nowrap"
             >
               Login to Join
             </Link>
@@ -700,12 +700,12 @@ const ChannelsPage = () => {
       </div>
 
       {/* WORKSPACE LAYOUT (SIDEBAR + MAIN CHAT) */}
-      <div className="flex bg-white dark:bg-[#1B241E] rounded-2xl border border-gray-200/80 dark:border-[#35443A] shadow-sm overflow-hidden min-h-[640px] h-[calc(100vh-14rem)]">
+      <div className="relative flex bg-white dark:bg-[#1B241E] rounded-2xl border border-gray-200/80 dark:border-[#35443A] shadow-sm overflow-hidden min-h-[500px] h-[calc(100dvh-11.5rem)] md:h-[calc(100dvh-14rem)]">
         {/* LEFT CHANNEL SIDEBAR */}
         <div
           className={`${
             sidebarOpen ? "flex" : "hidden"
-          } md:flex flex-col w-full md:w-72 lg:w-80 border-r border-gray-200/80 dark:border-[#35443A] bg-slate-50/70 dark:bg-[#111713]/80 flex-shrink-0 transition-all z-20`}
+          } absolute inset-0 md:static md:flex flex-col w-full md:w-72 lg:w-80 border-r border-gray-200/80 dark:border-[#35443A] bg-slate-50 dark:bg-[#111713] md:bg-slate-50/70 md:dark:bg-[#111713]/80 flex-shrink-0 transition-all z-20`}
         >
           {/* SEARCH BOX */}
           <div className="p-3.5 border-b border-gray-200/60 dark:border-[#35443A]">
@@ -911,7 +911,7 @@ const ChannelsPage = () => {
                 </div>
 
                 {/* CHANNEL ACTIONS */}
-                <div className="flex items-center gap-2 flex-shrink-0 self-end sm:self-center">
+                <div className="flex flex-wrap items-center justify-end gap-2 flex-shrink-0 self-start sm:self-center">
                   {/* Connection indicator */}
                   {activeChannel.isMember && (
                     <div
@@ -1240,9 +1240,9 @@ const ChannelsPage = () => {
                               )}
                             </div>
 
-                            {/* Message hover actions toolbar */}
+                            {/* Message hover actions toolbar (always subtly visible on touch devices) */}
                             {!msg.isDeleted && editingMessageId !== msg._id && hasActions && (
-                              <div className="opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity flex items-center gap-1 bg-white dark:bg-[#222D25] border border-gray-200 dark:border-[#35443A] shadow-2xs rounded-lg p-1 absolute top-1 right-2 z-10">
+                              <div className="opacity-85 md:opacity-0 md:group-hover:opacity-100 focus-within:opacity-100 transition-opacity flex items-center gap-1 bg-white dark:bg-[#222D25] border border-gray-200 dark:border-[#35443A] shadow-2xs rounded-lg p-1 absolute top-1 right-2 z-10">
                                 {canEdit && (
                                   <button
                                     type="button"
@@ -1321,10 +1321,10 @@ const ChannelsPage = () => {
                             handleSendMessage(e);
                           }
                         }}
-                        placeholder={`Message #${activeChannel.name}... (Press Enter to send, Shift+Enter for new line)`}
+                        placeholder={`Message #${activeChannel.name}...`}
                         rows={2}
                         maxLength={2000}
-                        className="w-full pl-3.5 pr-20 py-2.5 rounded-xl border border-gray-200 dark:border-[#35443A] bg-white dark:bg-[#111713] text-xs focus:outline-none focus:ring-2 focus:ring-green-800/20 focus:border-green-800 dark:focus:border-[#7BC98C] transition-all text-gray-800 dark:text-[#E5E9E4] dark:placeholder-[#A5B0A7] resize-none"
+                        className="w-full pl-3.5 pr-20 py-2.5 rounded-xl border border-gray-200 dark:border-[#35443A] bg-white dark:bg-[#111713] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-green-800/20 focus:border-green-800 dark:focus:border-[#7BC98C] transition-all text-gray-800 dark:text-[#E5E9E4] dark:placeholder-[#A5B0A7] resize-none"
                       />
                       <button
                         type="submit"
@@ -1358,7 +1358,7 @@ const ChannelsPage = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
                 {filteredChannels.length === 0 ? (
-                  <div className="col-span-2 p-8 text-center text-gray-400 dark:text-[#A5B0A7] text-xs">
+                  <div className="col-span-full p-8 text-center text-gray-400 dark:text-[#A5B0A7] text-xs">
                     No channels available right now. Click "+ New Channel" to
                     create the first one!
                   </div>

@@ -66,17 +66,17 @@ const Comments = ({ postId, post }) => {
       </h1>
       <form
         onSubmit={handleSubmit}
-        className="flex items-center justify-between gap-4 w-full"
+        className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 w-full"
       >
         <textarea
           name="desc"
           placeholder="Write a thoughtful comment..."
-          className="w-full p-4 rounded-xl shadow-sm border border-gray-100 dark:border-[#35443A] bg-white dark:bg-[#1B241E] text-gray-800 dark:text-[#E5E9E4] placeholder-gray-400 dark:placeholder-[#A5B0A7]/60 focus:outline-none focus:ring-1 focus:ring-green-800 dark:focus:ring-[#7BC98C] transition-colors"
+          className="w-full p-3.5 sm:p-4 rounded-xl shadow-sm border border-gray-100 dark:border-[#35443A] bg-white dark:bg-[#1B241E] text-gray-800 dark:text-[#E5E9E4] placeholder-gray-400 dark:placeholder-[#A5B0A7]/60 focus:outline-none focus:ring-1 focus:ring-green-800 dark:focus:ring-[#7BC98C] transition-colors text-sm sm:text-base"
           rows={2}
         />
         <button
           disabled={mutation.isPending}
-          className="bg-green-800 dark:bg-[#25382B] dark:border dark:border-[#35443A] hover:bg-green-900 dark:hover:bg-[#2e4736] px-5 py-3 text-white font-medium rounded-xl transition-colors disabled:opacity-50 shrink-0 shadow-sm"
+          className="w-full sm:w-auto bg-green-800 dark:bg-[#25382B] dark:border dark:border-[#35443A] hover:bg-green-900 dark:hover:bg-[#2e4736] px-5 py-2.5 sm:py-3 text-white font-medium rounded-xl transition-colors disabled:opacity-50 shrink-0 shadow-sm text-sm sm:text-base"
         >
           {mutation.isPending ? "Sending..." : "Send"}
         </button>

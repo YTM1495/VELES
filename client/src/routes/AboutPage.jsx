@@ -106,9 +106,9 @@ export const aboutContent = {
 
 const AboutPage = () => {
   return (
-    <div className="mt-4 flex flex-col gap-12 pb-20">
+    <div className="mt-4 flex flex-col gap-8 md:gap-12 pb-16 md:pb-20">
       {/* BREADCRUMB */}
-      <div className="flex gap-4 text-[#2f4b3a] dark:text-[#7BC98C] text-sm md:text-base font-medium">
+      <div className="flex flex-wrap gap-x-3 gap-y-1 text-[#2f4b3a] dark:text-[#7BC98C] text-sm md:text-base font-medium">
         <Link to="/" className="hover:underline">
           Home
         </Link>
@@ -117,7 +117,7 @@ const AboutPage = () => {
       </div>
 
       {/* HERO / INTRO SECTION */}
-      <section className="relative overflow-hidden rounded-3xl border border-[#2f4b3a]/15 dark:border-[#35443A] bg-gradient-to-br from-[#d9e6df] via-[#e5f3f1] to-[#d6ece4] dark:from-[#1B241E] dark:via-[#162019] dark:to-[#111713] p-8 md:p-14 shadow-sm">
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#2f4b3a]/15 dark:border-[#35443A] bg-gradient-to-br from-[#d9e6df] via-[#e5f3f1] to-[#d6ece4] dark:from-[#1B241E] dark:via-[#162019] dark:to-[#111713] p-6 sm:p-8 md:p-14 shadow-sm">
         {/* Subtle decorative background circles */}
        
         <div className="relative max-w-4xl">

@@ -1,11 +1,32 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { SignedIn, SignedOut, UserButton, useUser } from "@clerk/clerk-react";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const { user } = useUser();
+  const location = useLocation();
   const isAdmin = user?.publicMetadata?.role === "admin";
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname, location.search]);
+
+  // Lock background scroll and allow Escape to close when mobile menu is open
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
 
   return (
     <nav className="w-full max-w-7xl mx-auto h-16 md:h-20 flex items-center justify-between text-black dark:text-[#E5E9E4] gap-2 md:gap-4 transition-colors">
@@ -27,7 +48,34 @@ const Navbar = () => {
       </Link>
 
       {/* MOBILE MENU */}
-      <div className="md:hidden flex items-center">
+      <div className="md:hidden flex items-center gap-2">
+        <SignedIn>
+          <UserButton>
+            <UserButton.MenuItems>
+              <UserButton.Link
+                label="Dashboard"
+                labelIcon={
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
+                    <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+                  </svg>
+                }
+                href="/dashboard"
+              />
+              {isAdmin && (
+                <UserButton.Link
+                  label="Admin Panel"
+                  labelIcon={
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
+                      <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                  }
+                  href="/admin"
+                />
+              )}
+            </UserButton.MenuItems>
+          </UserButton>
+        </SignedIn>
+
         {/* MOBILE BUTTON */}
         <button
           type="button"
@@ -57,7 +105,7 @@ const Navbar = () => {
 
         {/* MOBILE LINK LIST */}
         <div
-          className={`w-full h-[calc(100vh-4rem)] md:h-[calc(100vh-5rem)] bg-[#13221b]/95 backdrop-blur-md text-white flex flex-col items-center justify-center gap-6 sm:gap-8 font-medium text-lg fixed top-16 md:top-20 left-0 z-50 border-t border-white/10 transition-all duration-300 ease-in-out ${
+          className={`w-full h-[calc(100dvh-4rem)] overflow-y-auto py-8 bg-[#13221b]/95 backdrop-blur-md text-white flex flex-col items-center justify-center gap-6 font-medium text-lg fixed top-16 left-0 z-50 border-t border-white/10 transition-all duration-300 ease-in-out ${
             open ? "translate-x-0 opacity-100 pointer-events-auto" : "translate-x-full opacity-0 pointer-events-none"
           }`}
         >
@@ -77,7 +125,7 @@ const Navbar = () => {
             About
           </Link>
           <Link to="/write" onClick={() => setOpen(false)} className="hover:text-emerald-300 transition-colors">
-            Write 
+            Write
           </Link>
           <SignedOut>
             <Link to="/login" onClick={() => setOpen(false)}>
@@ -103,30 +151,6 @@ const Navbar = () => {
                 Admin Panel
               </Link>
             )}
-            <UserButton>
-              <UserButton.MenuItems>
-                <UserButton.Link
-                  label="Dashboard"
-                  labelIcon={
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
-                      <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
-                    </svg>
-                  }
-                  href="/dashboard"
-                />
-                {isAdmin && (
-                  <UserButton.Link
-                    label="Admin Panel"
-                    labelIcon={
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
-                        <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                      </svg>
-                    }
-                    href="/admin"
-                  />
-                )}
-              </UserButton.MenuItems>
-            </UserButton>
           </SignedIn>
         </div>
       </div>

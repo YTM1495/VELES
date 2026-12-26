@@ -284,7 +284,7 @@ const AuthorProfilePage = () => {
             </div>
 
             {/* Action Buttons: Share & Dashboard edit shortcut if own profile */}
-            <div className="flex items-center gap-3 mt-3">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 mt-3">
               <button
                 type="button"
                 onClick={handleShare}

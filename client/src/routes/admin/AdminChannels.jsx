@@ -133,7 +133,7 @@ const AdminChannels = () => {
         </div>
 
         {/* TABS */}
-        <div className="flex items-center gap-2 bg-gray-100 dark:bg-[#1B241E] p-1 rounded-xl border border-transparent dark:border-[#35443A]">
+        <div className="flex flex-wrap items-center gap-2 bg-gray-100 dark:bg-[#1B241E] p-1 rounded-xl border border-transparent dark:border-[#35443A] w-full sm:w-auto">
           <button
             onClick={() => setActiveSubTab("channels")}
             className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
@@ -200,7 +200,7 @@ const AdminChannels = () => {
             </div>
           ) : (
             <div className="bg-white dark:bg-[#1B241E] rounded-2xl border border-gray-100 dark:border-[#35443A] shadow-xs overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="w-full min-w-[640px] text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-gray-100 dark:border-[#35443A] text-gray-400 dark:text-[#A5B0A7] uppercase tracking-wider font-semibold">
                     <th className="py-3 px-4">Channel</th>
@@ -317,8 +317,8 @@ const AdminChannels = () => {
                   key={rep._id}
                   className="p-5 rounded-2xl bg-white dark:bg-[#1B241E] border border-gray-100 dark:border-[#35443A] shadow-2xs flex flex-col gap-3"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
                       <span className="font-bold text-gray-900 dark:text-[#E5E9E4]">
                         Reported in #{rep.channel?.name || "unknown"}
                       </span>
@@ -358,7 +358,7 @@ const AdminChannels = () => {
                   </div>
 
                   {rep.status === "pending" && (
-                    <div className="flex items-center justify-end gap-2 pt-2 border-t border-gray-50 dark:border-[#35443A]">
+                    <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-gray-50 dark:border-[#35443A]">
                       <button
                         onClick={() =>
                           resolveReportMutation.mutate({

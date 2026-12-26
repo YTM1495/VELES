@@ -30,7 +30,7 @@ const Search = () => {
   };
 
   return (
-    <div className="bg-gray-100 dark:bg-[#222D25] border border-transparent dark:border-[#35443A] p-2 rounded-full flex items-center gap-2 transition-colors">
+    <div className="bg-gray-100 dark:bg-[#222D25] border border-transparent dark:border-[#35443A] p-2 rounded-full flex items-center gap-2 w-full lg:w-auto transition-colors">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
@@ -46,7 +46,7 @@ const Search = () => {
       <input
         type="text"
         placeholder="search a post by title"
-        className="bg-transparent focus:outline-none text-sm text-gray-700 dark:text-[#E5E9E4] placeholder-gray-400 dark:placeholder-[#A5B0A7]/60 w-full"
+        className="bg-transparent focus:outline-none text-sm text-gray-700 dark:text-[#E5E9E4] placeholder-gray-400 dark:placeholder-[#A5B0A7]/60 w-full min-w-0 text-ellipsis"
         defaultValue={searchParams.get("search") || ""}
         key={searchParams.get("search") || ""}
         onKeyDown={handleKeyPress}

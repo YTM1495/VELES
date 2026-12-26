@@ -34,6 +34,7 @@
 html {
   background-color: var(--bg-primary);
   color: var(--text-primary);
+  overflow-x: clip;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -46,8 +47,9 @@ html[data-theme="dark"] {
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  width: 100vw;
-  overflow-x: hidden;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
   font-family: "Montserrat", sans-serif;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -89,6 +91,29 @@ html.dark body,
   border: none !important;
 }
 
+/* Editor sizing: always keep a usable writing area (on phones the page grows instead of
+   squeezing the editor against the Send button) and let the editor fill its column. */
+.quill {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.quill .ql-toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+}
+.quill .ql-container {
+  flex: 1 1 auto;
+  min-height: 220px;
+}
+
+@media (min-width: 768px) {
+  .quill .ql-container {
+    min-height: 260px;
+  }
+}
+
 .ql-editor img {
   border-radius: 1rem;
   margin: 1.25rem 0;
@@ -107,8 +132,17 @@ html.dark body,
 /* Post content typography - Light Mode */
 .post-content {
   color: #374151;
-  font-size: 1.125rem;
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+@media (min-width: 640px) {
+  .post-content {
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
 }
 
 .post-content p {
@@ -116,30 +150,57 @@ html.dark body,
 }
 
 .post-content h1 {
-  font-size: 2.25rem;
+  font-size: 1.65rem;
   font-weight: 700;
   color: #111827;
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
+  margin-top: 2rem;
+  margin-bottom: 0.85rem;
   line-height: 1.25;
 }
 
 .post-content h2 {
-  font-size: 1.625rem;
+  font-size: 1.375rem;
   font-weight: 700;
   color: #1f2937;
-  margin-top: 2rem;
-  margin-bottom: 0.85rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
   line-height: 1.35;
 }
 
 .post-content h3 {
-  font-size: 1.35rem;
+  font-size: 1.175rem;
   font-weight: 600;
   color: #1f2937;
-  margin-top: 1.75rem;
-  margin-bottom: 0.75rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.65rem;
   line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+  .post-content h1 {
+    font-size: 2.25rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .post-content h2 {
+    font-size: 1.625rem;
+    margin-top: 2rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .post-content h3 {
+    font-size: 1.35rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.post-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.5rem 0;
 }
 
 .post-content ul {
@@ -208,10 +269,20 @@ html.dark body,
   background-color: #1f2937;
   color: #f9fafb;
   border-radius: 0.75rem;
-  padding: 1.25rem;
-  margin: 1.5rem 0;
+  padding: 0.9rem 1rem;
+  margin: 1.25rem 0;
   overflow-x: auto;
+  max-width: 100%;
+  font-size: 0.875rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (min-width: 640px) {
+  .post-content pre {
+    padding: 1.25rem;
+    margin: 1.5rem 0;
+    font-size: 0.95rem;
+  }
 }
 
 .post-content pre code {

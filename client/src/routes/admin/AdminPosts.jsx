@@ -152,7 +152,7 @@ const AdminPosts = () => {
       {/* FILTER & SEARCH BAR */}
       <div className="bg-white dark:bg-[#1B241E] rounded-2xl border border-gray-100 dark:border-[#35443A] shadow-sm p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         {/* Search Input */}
-        <form onSubmit={handleSearchSubmit} className="flex-1 flex items-center gap-2">
+        <form onSubmit={handleSearchSubmit} className="flex-1 flex flex-wrap sm:flex-nowrap items-center gap-2">
           <div className="relative flex-1">
             <input
               type="text"
@@ -259,7 +259,7 @@ const AdminPosts = () => {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full min-w-[780px] text-left border-collapse">
               <thead>
                 <tr className="bg-gray-50/70 dark:bg-[#162019] border-b border-gray-200 dark:border-[#35443A] text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-[#A5B0A7]">
                   <th className="py-3 px-4">Article</th>

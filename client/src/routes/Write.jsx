@@ -143,9 +143,9 @@ const Write = () => {
   };
 
   return (
-    <div className="h-[calc(100vh-64px)] md:h-[calc(100vh-80px)] flex flex-col gap-6 text-gray-800 dark:text-[#E5E9E4]">
+    <div className="min-h-[calc(100dvh-64px)] md:min-h-[calc(100dvh-80px)] mt-4 flex flex-col gap-5 sm:gap-6 text-gray-800 dark:text-[#E5E9E4]">
       <h1 className="text-xl font-light text-gray-800 dark:text-[#E5E9E4]">Create a New Post</h1>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-6 flex-1 mb-6">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-5 sm:gap-6 flex-1 mb-8">
         <Upload type="image" setProgress={setProgress} setData={setCover}>
           <button
             type="button"
@@ -155,13 +155,13 @@ const Write = () => {
           </button>
         </Upload>
         <input
-          className="text-4xl font-semibold bg-transparent outline-none text-gray-900 dark:text-[#E5E9E4] placeholder-gray-400 dark:placeholder-[#A5B0A7] border-b border-transparent focus:border-green-800 dark:focus:border-[#7BC98C] pb-2 transition-colors"
+          className="w-full min-w-0 text-2xl sm:text-4xl font-semibold bg-transparent outline-none text-gray-900 dark:text-[#E5E9E4] placeholder-gray-400 dark:placeholder-[#A5B0A7] border-b border-transparent focus:border-green-800 dark:focus:border-[#7BC98C] pb-2 transition-colors"
           type="text"
           placeholder="Article Title"
           name="title"
           required
         />
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-4">
           <label htmlFor="" className="text-sm font-medium text-gray-700 dark:text-[#E5E9E4]">
             Choose a category:
           </label>
@@ -183,8 +183,8 @@ const Write = () => {
           name="desc"
           placeholder="A Short Description"
         />
-        <div className="flex flex-1 ">
-          <div className="flex flex-col gap-2 mr-2" onMouseDown={saveSelection}>
+        <div className="flex flex-1 flex-col md:flex-row">
+          <div className="flex flex-row md:flex-col gap-2 mb-2 md:mb-0 mr-0 md:mr-2" onMouseDown={saveSelection}>
             <Upload type="image" setProgress={setProgress} setData={setImg} onClick={saveSelection}>
               <span className="cursor-pointer text-xl p-1 rounded hover:bg-gray-100 dark:hover:bg-[#222D25] block transition-colors" title="Insert Image">
                 🌆
@@ -199,7 +199,7 @@ const Write = () => {
           <ReactQuill
             ref={quillRef}
             theme="snow"
-            className="flex-1 rounded-xl bg-white dark:bg-[#1B241E] border border-transparent dark:border-[#35443A] shadow-md"
+            className="flex-1 min-w-0 rounded-xl bg-white dark:bg-[#1B241E] border border-transparent dark:border-[#35443A] shadow-md"
             value={value}
             onChange={setValue}
             onChangeSelection={handleSelectionChange}
@@ -208,7 +208,7 @@ const Write = () => {
         </div>
         <button
           disabled={mutation.isPending || (0 < progress && progress < 100)}
-          className="bg-green-800 hover:bg-green-900 dark:bg-[#25382B] dark:hover:bg-[#2e4535] text-white dark:text-[#E5E9E4] font-medium rounded-xl mt-4 p-2.5 w-36 disabled:bg-green-400 dark:disabled:bg-green-950 disabled:cursor-not-allowed transition-colors shadow-sm"
+          className="bg-green-800 hover:bg-green-900 dark:bg-[#25382B] dark:hover:bg-[#2e4535] text-white dark:text-[#E5E9E4] font-medium rounded-xl mt-2 sm:mt-4 p-2.5 w-36 disabled:bg-green-400 dark:disabled:bg-green-950 disabled:cursor-not-allowed transition-colors shadow-sm"
         >
           {mutation.isPending ? "Loading..." : "Send"}
         </button>

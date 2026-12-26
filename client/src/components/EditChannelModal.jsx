@@ -73,7 +73,7 @@ const EditChannelModal = ({ isOpen, channel, onClose, onUpdated }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white dark:bg-[#1B241E] rounded-2xl max-w-lg w-full p-6 shadow-xl border border-gray-100 dark:border-[#35443A] flex flex-col gap-5 text-gray-800 dark:text-[#E5E9E4]">
+      <div className="bg-white dark:bg-[#1B241E] rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-xl border border-gray-100 dark:border-[#35443A] flex flex-col gap-5 text-gray-800 dark:text-[#E5E9E4]">
         <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-[#35443A]">
           <div>
             <h3 className="text-xl font-bold text-gray-900 dark:text-[#E5E9E4]">
@@ -140,7 +140,7 @@ const EditChannelModal = ({ isOpen, channel, onClose, onUpdated }) => {
             <label className="text-xs font-semibold text-gray-700 dark:text-[#E5E9E4] uppercase tracking-wider">
               Visibility Setting
             </label>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div
                 onClick={() => setVisibility("public")}
                 className={`p-3.5 rounded-xl border cursor-pointer transition-all flex flex-col gap-1 ${

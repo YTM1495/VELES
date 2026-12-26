@@ -171,7 +171,7 @@ const AdminOverview = () => {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              <table className="w-full min-w-[560px] text-left border-collapse">
                 <thead>
                   <tr className="border-b border-gray-100 dark:border-[#35443A] text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-[#A5B0A7]">
                     <th className="pb-3 pr-3">Title</th>
@@ -281,7 +281,7 @@ const AdminOverview = () => {
                 key={log._id}
                 className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs"
               >
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="font-semibold text-green-900 dark:text-[#7BC98C] bg-green-50 dark:bg-[#25382B] px-2 py-0.5 rounded border border-green-200 dark:border-[#35443A]">
                     @{log.adminUsername}
                   </span>

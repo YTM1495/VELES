@@ -460,26 +460,26 @@ const Dashboard = () => {
     posts?.reduce((sum, post) => sum + (post.commentCount || 0), 0) || 0;
 
   return (
-    <div className="flex flex-col gap-8 pb-12 max-w-7xl mx-auto w-full">
+    <div className="flex flex-col gap-6 sm:gap-8 mt-4 pb-12 max-w-7xl mx-auto w-full">
       {/* HEADER SECTION */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-gray-200 dark:border-[#35443A]">
-        <div className="flex items-center gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 pb-6 border-b border-gray-200 dark:border-[#35443A]">
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
           <img
             src={user?.imageUrl || "/userImg.jpeg"}
             alt={user?.fullName || "User"}
-            className="w-16 h-16 rounded-full object-cover border-2 border-green-800 shadow-sm"
+            className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-green-800 shadow-sm shrink-0"
           />
-          <div>
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-[#E5E9E4]">
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 dark:text-[#E5E9E4] break-words">
               Welcome, {user?.firstName || user?.fullName || "Author"}!
             </h1>
-            <p className="text-sm text-gray-500 dark:text-[#A5B0A7]">
+            <p className="text-xs sm:text-sm text-gray-500 dark:text-[#A5B0A7] break-words">
               {profile?.username ? `@${profile.username} • ` : ""}{user?.primaryEmailAddress?.emailAddress} • Dashboard
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 self-start md:self-auto">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 self-start md:self-auto">
           {user?.publicMetadata?.role === "admin" && (
             <Link
               to="/admin"
@@ -501,7 +501,7 @@ const Dashboard = () => {
       </div>
 
       {/* STATS CARDS */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* 1. MY ARTICLES */}
         <div
           onClick={() => setActiveTab("myPosts")}
@@ -572,8 +572,8 @@ const Dashboard = () => {
       {/* AUTHOR PROFILE SETTINGS (USERNAME & BIO) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* AUTHOR USERNAME CARD */}
-        <div className="bg-white dark:bg-[#1B241E] rounded-2xl border border-gray-100 dark:border-[#35443A] shadow-sm p-6 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between">
+        <div className="bg-white dark:bg-[#1B241E] rounded-2xl border border-gray-100 dark:border-[#35443A] shadow-sm p-4 sm:p-6 flex flex-col justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <span className="text-xl"></span>
               <div>
@@ -663,8 +663,8 @@ const Dashboard = () => {
         </div>
 
         {/* AUTHOR BIO / ABOUT SECTION */}
-        <div className="bg-white dark:bg-[#1B241E] rounded-2xl border border-gray-100 dark:border-[#35443A] shadow-sm p-6 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between">
+        <div className="bg-white dark:bg-[#1B241E] rounded-2xl border border-gray-100 dark:border-[#35443A] shadow-sm p-4 sm:p-6 flex flex-col justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <span className="text-xl"></span>
               <div>
@@ -732,7 +732,7 @@ const Dashboard = () => {
       </div>
 
       {/* POSTS TABS & LIST SECTION */}
-      <div className="bg-white dark:bg-[#1B241E] rounded-2xl border border-gray-100 dark:border-[#35443A] shadow-sm p-6 flex flex-col gap-6">
+      <div className="bg-white dark:bg-[#1B241E] rounded-2xl border border-gray-100 dark:border-[#35443A] shadow-sm p-4 sm:p-6 flex flex-col gap-6">
         {/* TABS HEADER */}
         <div className="flex items-center gap-2 md:gap-4 border-b border-gray-100 dark:border-[#35443A] pb-3 overflow-x-auto">
           <button
@@ -837,7 +837,7 @@ const Dashboard = () => {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+                <table className="w-full min-w-[580px] text-left border-collapse">
                   <thead>
                     <tr className="border-b border-gray-200 dark:border-[#35443A] text-xs font-semibold uppercase text-gray-400 dark:text-[#A5B0A7] tracking-wider">
                       <th className="pb-3 pr-4">Post</th>
@@ -1006,7 +1006,7 @@ const Dashboard = () => {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+                <table className="w-full min-w-[580px] text-left border-collapse">
                   <thead>
                     <tr className="border-b border-gray-200 dark:border-[#35443A] text-xs font-semibold uppercase text-gray-400 dark:text-[#A5B0A7] tracking-wider">
                       <th className="pb-3 pr-4">Article</th>
@@ -1161,7 +1161,7 @@ const Dashboard = () => {
                     </div>
                   ) : (
                     <div className="overflow-x-auto">
-                      <table className="w-full text-left border-collapse">
+                      <table className="w-full min-w-[580px] text-left border-collapse">
                         <thead>
                           <tr className="border-b border-gray-200 dark:border-[#35443A] text-xs font-semibold uppercase text-gray-400 dark:text-[#A5B0A7] tracking-wider">
                             <th className="pb-3 pr-4">Channel</th>
@@ -1280,7 +1280,7 @@ const Dashboard = () => {
                     </div>
                   ) : (
                     <div className="overflow-x-auto">
-                      <table className="w-full text-left border-collapse">
+                      <table className="w-full min-w-[580px] text-left border-collapse">
                         <thead>
                           <tr className="border-b border-gray-200 dark:border-[#35443A] text-xs font-semibold uppercase text-gray-400 dark:text-[#A5B0A7] tracking-wider">
                             <th className="pb-3 pr-4">Channel</th>
@@ -1382,7 +1382,7 @@ const Dashboard = () => {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+                <table className="w-full min-w-[580px] text-left border-collapse">
                   <thead>
                     <tr className="border-b border-gray-200 dark:border-[#35443A] text-xs font-semibold uppercase text-gray-400 dark:text-[#A5B0A7] tracking-wider">
                       <th className="pb-3 pr-4">Article</th>
@@ -1497,7 +1497,7 @@ const Dashboard = () => {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+                <table className="w-full min-w-[580px] text-left border-collapse">
                   <thead>
                     <tr className="border-b border-gray-200 dark:border-[#35443A] text-xs font-semibold uppercase text-gray-400 dark:text-[#A5B0A7] tracking-wider">
                       <th className="pb-3 pr-4">Article</th>

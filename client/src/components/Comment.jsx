@@ -104,9 +104,9 @@ const Comment = ({ comment, postId, post }) => {
 
   return (
     <div className="p-4 bg-slate-50 dark:bg-[#1B241E] border border-slate-100/80 dark:border-[#35443A] rounded-xl mb-6 shadow-sm hover:border-slate-200 dark:hover:border-[#7BC98C]/40 transition-colors">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
         {/* USER INFO */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           <Link
             to={comment.user?.username ? `/author/${comment.user.username}` : "#"}
             className="shrink-0 group"
